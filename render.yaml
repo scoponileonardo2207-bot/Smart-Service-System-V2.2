@@ -1,0 +1,21 @@
+# Implantação automática na Render (Blueprint).
+# Plano "starter" é pago e é o mínimo que aceita disco persistente.
+services:
+  - type: web
+    name: smart-service-system
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_PATH
+        value: /data/smart.db
+      - key: LOJA_NOME
+        value: Smart Service
+    disk:
+      name: dados
+      mountPath: /data
+      sizeGB: 1
